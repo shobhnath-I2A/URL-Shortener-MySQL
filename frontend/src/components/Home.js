@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import axios from "axios";
 import API from '../api';
 
 export default function Home() {
@@ -13,6 +14,18 @@ export default function Home() {
       setUrls(res.data);
     } catch (err) {
       console.error(err);
+    }
+  };
+
+    const deleteUrl = async (id) => {
+    if (window.confirm("Are you sure you want to delete this URL?")) {
+      try {
+        await axios.delete(`http://localhost:5000/api/url/${id}`);
+        setUrls(urls.filter((url) => url.id !== id)); // remove from UI
+      } catch (err) {
+        console.error(err);
+        alert("Failed to delete URL!");
+      }
     }
   };
 
@@ -38,9 +51,9 @@ export default function Home() {
         <div>
           <input value={originalUrl} onChange={e => setOriginalUrl(e.target.value)} placeholder="https://example.com" style={{ width: '60%' }} />
         </div>
-        <div style={{ marginTop: 8 }}>
+        {/* <div style={{ marginTop: 8 }}>
           <input value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="custom alias (optional)" style={{ width: '30%' }} />
-        </div>
+        </div> */}
         <div style={{ marginTop: 8 }}>
           <button type="submit">Create Short URL</button>
         </div>
@@ -60,15 +73,29 @@ export default function Home() {
             <th>Original</th>
             <th>Clicks</th>
             <th>Created</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
           {urls.map(u => (
-            <tr key={u._id}>
+            <tr key={u.id}>
               <td><a href={`${process.env.REACT_APP_BASE || 'http://localhost:3000'}/${u.shortCode}`} target="_blank" rel="noreferrer">{u.shortCode}</a></td>
               <td><a href={u.originalUrl} target="_blank" rel="noreferrer">{u.originalUrl}</a></td>
               <td>{u.clicks}</td>
               <td>{new Date(u.createdAt).toLocaleString()}</td>
+              <td><button
+                  onClick={() => deleteUrl(u.id)}
+                  style={{
+                    background: "red",
+                    color: "white",
+                    border: "none",
+                    padding: "5px 10px",
+                    borderRadius: "4px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Delete
+                </button></td>
             </tr>
           ))}
         </tbody>
