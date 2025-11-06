@@ -1,0 +1,80 @@
+# ----------------------------------
+# Node.js
+# ----------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+*.log.*
+log/
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Build outputs
+dist/
+build/
+.cache/
+.next/
+out/
+coverage/
+
+# Database files (if any local SQLite, though you're using MySQL)
+*.sqlite
+*.db
+
+# ----------------------------------
+# React Backend
+# ----------------------------------
+backend/node_modules/
+backend/build/
+backend/.env
+backend/.cache/
+backend/dist/
+backend/coverage/
+backend/npm-debug.log*
+
+# ----------------------------------
+# React Frontend
+# ----------------------------------
+frontend/node_modules/
+frontend/build/
+frontend/.env
+frontend/.cache/
+frontend/dist/
+frontend/coverage/
+frontend/npm-debug.log*
+
+# ----------------------------------
+# OS / Editor Files
+# ----------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# ----------------------------------
+# Misc
+# ----------------------------------
+*.tgz
+*.zip
+*.tar
+*.tar.gz
+*.rar
